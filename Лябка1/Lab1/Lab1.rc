@@ -1,0 +1,55 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+// Іконки програми
+IDI_LAB1                ICON                    "Lab1.ico"
+IDI_SMALL               ICON                    "small.ico"
+
+// Головне меню програми
+IDC_LAB1 MENU
+BEGIN
+    POPUP "&Файл"
+    BEGIN
+        MENUITEM "Ви&хід",                      IDM_EXIT
+    END
+    POPUP "&Дії"
+    BEGIN
+        MENUITEM "Робота&1",                    ID_ACTIONS_WORK1
+        MENUITEM "Робота&2",                    ID_ACTIONS_WORK2
+    END
+    POPUP "&Довідка"
+    BEGIN
+        MENUITEM "&Про програму...",            IDM_ABOUT
+    END
+END
+
+// Акселератори
+IDC_LAB1 ACCELERATORS
+BEGIN
+    "?",            IDM_ABOUT,              ASCII,  ALT
+    "/",            IDM_ABOUT,              ASCII,  ALT
+END
+
+// Діалогове вікно "Про програму"
+IDD_ABOUTBOX DIALOGEX 0, 0, 215, 76
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Про програму Lab1"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    ICON            IDI_LAB1, IDC_STATIC, 14, 14, 20, 20
+    LTEXT           "Lab1 — ООП (ФІОТ КПІ), варіант Ж = 24", IDC_STATIC, 44, 14, 160, 10, SS_NOPREFIX
+    LTEXT           "Виконав: Сем'яністий А. Г., гр. ІМ-53", IDC_STATIC, 44, 28, 160, 10
+    DEFPUSHBUTTON   "ОК", IDOK, 154, 52, 50, 14, WS_GROUP
+END
+
+// Рядкові ресурси
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "Lab1 — Варіант 24 (Сем'яністий А. Г., ІМ-53)"
+    IDC_LAB1                "LAB1"
+END
+
+// Підключення ізольованих ресурсів власних модулів
+#include "module1.rc"
+#include "module2.rc"

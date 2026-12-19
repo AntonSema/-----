@@ -1,0 +1,5 @@
+#pragma once
+
+#define IDD_DIALOG_MOD2         1401
+#define IDC_SCROLLBAR_MOD2      1402
+#define IDC_STATIC_VAL_MOD2     1403

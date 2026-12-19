@@ -1,0 +1,64 @@
+﻿#include "Resource.h"
+#include <windows.h>
+
+#pragma code_page(65001)
+
+IDI_LAB6  ICON "Lab6.ico"
+IDI_SMALL ICON "Lab6.ico"
+
+IDC_LAB6 MENU
+BEGIN
+    POPUP "&Робота"
+    BEGIN
+        MENUITEM "&Задати параметри і виконати...\tF5", IDM_START_WORK
+        MENUITEM "&Впорядкувати вікна",                  IDM_ARRANGE
+        MENUITEM "&Очистити журнал",                     IDM_CLEAR_LOG
+        MENUITEM SEPARATOR
+        MENUITEM "Ви&хід\tAlt+F4",                       IDM_EXIT
+    END
+    POPUP "&Довідка"
+    BEGIN
+        MENUITEM "&Про програму...", IDM_ABOUT
+    END
+END
+
+IDD_PARAMS DIALOGEX 0, 0, 236, 152
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Параметри генерації (Варіант 0)"
+FONT 9, "Segoe UI", 400, 0, 0xCC
+BEGIN
+    LTEXT           "Кількість точок (nPoint, 2..500):", IDC_STATIC, 12, 14, 134, 10
+    EDITTEXT        IDC_EDIT_NPOINT, 152, 12, 70, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Мінімум X (xMin):", IDC_STATIC, 12, 36, 134, 10
+    EDITTEXT        IDC_EDIT_XMIN, 152, 34, 70, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Максимум X (xMax):", IDC_STATIC, 12, 58, 134, 10
+    EDITTEXT        IDC_EDIT_XMAX, 152, 56, 70, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Мінімум Y (yMin):", IDC_STATIC, 12, 80, 134, 10
+    EDITTEXT        IDC_EDIT_YMIN, 152, 78, 70, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Максимум Y (yMax):", IDC_STATIC, 12, 102, 134, 10
+    EDITTEXT        IDC_EDIT_YMAX, 152, 100, 70, 14, ES_AUTOHSCROLL
+
+    DEFPUSHBUTTON   "Виконати", IDOK, 62, 126, 74, 18
+    PUSHBUTTON      "Скасувати", IDCANCEL, 148, 126, 74, 18
+END
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 220, 74
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Про програму Lab6"
+FONT 9, "Segoe UI", 400, 0, 0xCC
+BEGIN
+    LTEXT           "Лабораторна робота №6 (Менеджер Lab6)", IDC_STATIC, 14, 12, 194, 10
+    LTEXT           "Студент: Сем'яністий А. Г., група ІМ-53 (Ж = 24)", IDC_STATIC, 14, 26, 194, 10
+    LTEXT           "Варіант 0: Lab6 -> Object2 (точки) -> Object3 (графік)", IDC_STATIC, 14, 40, 194, 10
+    DEFPUSHBUTTON   "OK", IDOK, 156, 54, 52, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE "Lab6 — Менеджер системи об'єктів (Варіант 0)"
+    IDC_LAB6      "LAB6_MANAGER"
+END

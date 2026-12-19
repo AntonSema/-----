@@ -1,0 +1,4 @@
+#pragma once
+
+#define IDD_DIALOG_MOD1         1301
+#define IDC_EDIT_MOD1           1302

@@ -1,0 +1,13 @@
+#pragma code_page(65001)
+#include "module2.rh"
+
+IDD_DIALOG_MOD2 DIALOGEX 0, 0, 224, 90
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Робота 2 — Вибір числа (1..100)"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CTEXT           "1", IDC_STATIC_VAL_MOD2, 87, 14, 50, 12
+    SCROLLBAR       IDC_SCROLLBAR_MOD2, 14, 32, 196, 12
+    DEFPUSHBUTTON   "Так", IDOK, 100, 62, 52, 16
+    PUSHBUTTON      "Відміна", IDCANCEL, 160, 62, 52, 16
+END

@@ -1,0 +1,18 @@
+// Ресурс немодального діалогового вікна таблиці (незалежний модуль my_table)
+#ifndef IDD_MY_TABLE
+#define IDD_MY_TABLE            500
+#define IDC_TABLE_LIST          501
+#define IDC_BTN_DELETE          502
+#endif
+
+IDD_MY_TABLE DIALOGEX 60, 60, 290, 210
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_VISIBLE
+CAPTION "Таблиця об’єктів (MyTable)"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_TABLE_LIST, "SysListView32",
+                    LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL,
+                    8, 8, 274, 170
+    PUSHBUTTON      "Вилучити виділений", IDC_BTN_DELETE, 8, 185, 110, 18
+    PUSHBUTTON      "Закрити", IDCANCEL, 212, 185, 70, 18
+END

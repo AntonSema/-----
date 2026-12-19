@@ -1,0 +1,44 @@
+#pragma code_page(65001)
+#include "resource.h"
+#include <windows.h>
+
+IDI_LAB3        ICON    "Lab3.ico"
+IDI_SMALL       ICON    "small.ico"
+IDB_TOOLBAR     BITMAP  "toolbar.bmp"
+
+IDC_LAB3 MENU
+BEGIN
+    POPUP "Файл"
+    BEGIN
+        MENUITEM "Вихід",                       IDM_EXIT
+    END
+    POPUP "Об’єкти"
+    BEGIN
+        MENUITEM "Крапка",                      IDM_POINT
+        MENUITEM "Лінія",                       IDM_LINE
+        MENUITEM "Прямокутник",                 IDM_RECT
+        MENUITEM "Еліпс",                       IDM_ELLIPSE
+    END
+    POPUP "Довідка"
+    BEGIN
+        MENUITEM "Про програму...",             IDM_ABOUT
+    END
+END
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 230, 88
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Про програму Lab3"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    ICON            IDI_LAB3, IDC_STATIC, 14, 14, 21, 20
+    LTEXT           "Lab3 — Графічний редактор із Toolbar (ООП)", IDC_STATIC, 44, 14, 176, 12, SS_NOPREFIX
+    LTEXT           "Виконав: Сем'яністий А. Г., гр. ІМ-53", IDC_STATIC, 44, 30, 176, 12
+    LTEXT           "Варіант: Ж = 25 (Ж_лаб2 + 1)", IDC_STATIC, 44, 44, 176, 12
+    DEFPUSHBUTTON   "ОК", IDOK, 168, 64, 50, 16, WS_GROUP
+END
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "Lab3"
+    IDC_LAB3                "LAB3CLASS"
+END

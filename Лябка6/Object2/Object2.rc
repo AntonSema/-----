@@ -1,0 +1,13 @@
+﻿#include "Resource.h"
+#include <windows.h>
+
+#pragma code_page(65001)
+
+IDI_OBJECT2 ICON "Object2.ico"
+IDI_SMALL   ICON "Object2.ico"
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE "Object2 — Генератор пар точок (x, y)"
+    IDC_OBJECT2   "OBJECT2"
+END

@@ -1,0 +1,57 @@
+#pragma code_page(65001)
+#include "resource.h"
+#include <windows.h>
+
+IDI_LAB5        ICON    "Lab5.ico"
+IDI_SMALL       ICON    "small.ico"
+IDB_TOOLBAR     BITMAP  "toolbar.bmp"
+
+IDC_LAB5 MENU
+BEGIN
+    POPUP "Файл"
+    BEGIN
+        MENUITEM "Завантажити з файлу (shapes_data.txt)", IDM_LOAD_FILE
+        MENUITEM "Очистити полотно",                      IDM_CLEAR_ALL
+        MENUITEM SEPARATOR
+        MENUITEM "Вихід",                                 IDM_EXIT
+    END
+    POPUP "Об’єкти"
+    BEGIN
+        MENUITEM "Крапка",                      IDM_POINT
+        MENUITEM "Лінія",                       IDM_LINE
+        MENUITEM "Прямокутник",                 IDM_RECT
+        MENUITEM "Еліпс",                       IDM_ELLIPSE
+        MENUITEM SEPARATOR
+        MENUITEM "Лінія з кружечками",          IDM_LINEOO
+        MENUITEM "Каркас куба",                 IDM_CUBE
+    END
+    POPUP "Таблиця"
+    BEGIN
+        MENUITEM "Показати / приховати таблицю", IDM_TABLE
+    END
+    POPUP "Довідка"
+    BEGIN
+        MENUITEM "Про програму...",             IDM_ABOUT
+    END
+END
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 240, 92
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Про програму Lab5"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    ICON            IDI_LAB5, IDC_STATIC, 14, 14, 21, 20
+    LTEXT           "Lab5 — Singleton + Немодальна таблиця MyTable", IDC_STATIC, 44, 14, 186, 12, SS_NOPREFIX
+    LTEXT           "Виконав: Сем'яністий А. Г., гр. ІМ-53", IDC_STATIC, 44, 30, 186, 12
+    LTEXT           "Варіант: Ж = 24 (класичний Singleton + бонуси)", IDC_STATIC, 44, 44, 186, 12
+    DEFPUSHBUTTON   "ОК", IDOK, 178, 68, 50, 16, WS_GROUP
+END
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "Lab5"
+    IDC_LAB5                "LAB5CLASS"
+END
+
+// Підключення ресурсу незалежного модуля таблиці
+#include "my_table.rc"

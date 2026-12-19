@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Lab1 (MinGW-w64)",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc",
+            "detail": "Роздільна компіляція Lab1.cpp, module1.cpp, module2.cpp та ресурсів у build/Lab1.exe"
+        },
+        {
+            "label": "Clean Lab1",
+            "type": "shell",
+            "command": "${workspaceFolder}/clean.bat",
+            "problemMatcher": []
+        }
+    ]
+}

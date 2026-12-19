@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Lab2 (MinGW-w64)",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc",
+            "detail": "Роздільна компіляція Lab2.cpp, shape.cpp, shape_editor.cpp та ресурсів у build/Lab2.exe"
+        },
+        {
+            "label": "Clean Lab2",
+            "type": "shell",
+            "command": "${workspaceFolder}/clean.bat",
+            "problemMatcher": []
+        }
+    ]
+}

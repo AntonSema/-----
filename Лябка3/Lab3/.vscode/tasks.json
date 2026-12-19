@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Resources (windres)",
+            "type": "shell",
+            "command": "if not exist build mkdir build && windres -c 65001 Lab3.rc -O coff -o build/Lab3.res",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Build Lab3 (MinGW-w64)",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-g",
+                "-DUNICODE",
+                "-D_UNICODE",
+                "Lab3.cpp",
+                "shape.cpp",
+                "shape_editor.cpp",
+                "toolbar.cpp",
+                "build/Lab3.res",
+                "-o",
+                "build/Lab3.exe",
+                "-mwindows",
+                "-municode",
+                "-static",
+                "-static-libgcc",
+                "-static-libstdc++",
+                "-lgdi32",
+                "-luser32",
+                "-lcomctl32"
+            ],
+            "dependsOn": [
+                "Compile Resources (windres)"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}

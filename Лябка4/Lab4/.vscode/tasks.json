@@ -1,0 +1,57 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Resources (windres)",
+            "type": "shell",
+            "command": "if not exist build mkdir build && windres -c 65001 Lab4.rc -O coff -o build/Lab4.res",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Build Lab4 (MinGW-w64)",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-g",
+                "-DUNICODE",
+                "-D_UNICODE",
+                "Lab4.cpp",
+                "shape.cpp",
+                "point_shape.cpp",
+                "line_shape.cpp",
+                "rect_shape.cpp",
+                "ellipse_shape.cpp",
+                "lineoo_shape.cpp",
+                "cube_shape.cpp",
+                "my_editor.cpp",
+                "toolbar.cpp",
+                "build/Lab4.res",
+                "-o",
+                "build/Lab4.exe",
+                "-mwindows",
+                "-municode",
+                "-static",
+                "-static-libgcc",
+                "-static-libstdc++",
+                "-lgdi32",
+                "-luser32",
+                "-lcomctl32"
+            ],
+            "dependsOn": [
+                "Compile Resources (windres)"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+// Іконки програми
+IDI_LAB2                ICON                    "Lab2.ico"
+IDI_SMALL               ICON                    "small.ico"
+
+// Головне меню програми ("Об'єкти" між "Файл" і "Довідка")
+IDC_LAB2 MENU
+BEGIN
+    POPUP "&Файл"
+    BEGIN
+        MENUITEM "Ви&хід",                      IDM_EXIT
+    END
+    POPUP "&Об'єкти"
+    BEGIN
+        MENUITEM "&Крапка",                     IDM_POINT
+        MENUITEM "&Лінія",                      IDM_LINE
+        MENUITEM "&Прямокутник",                IDM_RECT
+        MENUITEM "&Еліпс",                      IDM_ELLIPSE
+    END
+    POPUP "&Довідка"
+    BEGIN
+        MENUITEM "&Про програму...",            IDM_ABOUT
+    END
+END
+
+// Акселератори
+IDC_LAB2 ACCELERATORS
+BEGIN
+    "?",            IDM_ABOUT,              ASCII,  ALT
+    "/",            IDM_ABOUT,              ASCII,  ALT
+END
+
+// Діалогове вікно "Про програму"
+IDD_ABOUTBOX DIALOGEX 0, 0, 224, 78
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Про програму Lab2"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    ICON            IDI_LAB2, IDC_STATIC, 14, 14, 20, 20
+    LTEXT           "Lab2 — Графічний редактор (ООП, ФІОТ КПІ)", IDC_STATIC, 44, 14, 170, 10, SS_NOPREFIX
+    LTEXT           "Виконав: Сем'яністий А. Г., гр. ІМ-53 (Ж = 24)", IDC_STATIC, 44, 28, 170, 10
+    DEFPUSHBUTTON   "ОК", IDOK, 162, 54, 50, 14, WS_GROUP
+END
+
+// Рядкові ресурси
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "Lab2 — Графічний редактор (Варіант Ж = 24)"
+    IDC_LAB2                "LAB2"
+END
